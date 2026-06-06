@@ -1,0 +1,11 @@
+/Users/idgest/Downloads/DP_MonikaPintekova/pouw/target/debug/deps/shiplift-b9ffc087f27c56c5.d: /Users/idgest/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/shiplift-0.7.0/src/lib.rs /Users/idgest/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/shiplift-0.7.0/src/builder.rs /Users/idgest/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/shiplift-0.7.0/src/errors.rs /Users/idgest/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/shiplift-0.7.0/src/rep.rs /Users/idgest/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/shiplift-0.7.0/src/transport.rs /Users/idgest/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/shiplift-0.7.0/src/tty.rs /Users/idgest/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/shiplift-0.7.0/src/tarball.rs
+
+/Users/idgest/Downloads/DP_MonikaPintekova/pouw/target/debug/deps/libshiplift-b9ffc087f27c56c5.rmeta: /Users/idgest/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/shiplift-0.7.0/src/lib.rs /Users/idgest/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/shiplift-0.7.0/src/builder.rs /Users/idgest/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/shiplift-0.7.0/src/errors.rs /Users/idgest/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/shiplift-0.7.0/src/rep.rs /Users/idgest/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/shiplift-0.7.0/src/transport.rs /Users/idgest/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/shiplift-0.7.0/src/tty.rs /Users/idgest/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/shiplift-0.7.0/src/tarball.rs
+
+/Users/idgest/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/shiplift-0.7.0/src/lib.rs:
+/Users/idgest/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/shiplift-0.7.0/src/builder.rs:
+/Users/idgest/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/shiplift-0.7.0/src/errors.rs:
+/Users/idgest/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/shiplift-0.7.0/src/rep.rs:
+/Users/idgest/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/shiplift-0.7.0/src/transport.rs:
+/Users/idgest/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/shiplift-0.7.0/src/tty.rs:
+/Users/idgest/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/shiplift-0.7.0/src/tarball.rs:

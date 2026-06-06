@@ -1,0 +1,20 @@
+{
+  "data": "CAE=",
+  "links": [
+    {
+      "Name": "0_model.tar.gz",
+      "Size": 45124333,
+      "Cid": {"/": "Qmdr4nrw2b3j9bkKK415uVqKHEYeuuLaAzyeRDgCp4hPtT"}
+    },
+    {
+      "Name": "1_hyperparams.json",
+      "Size": 17,
+      "Cid": {"/": "QmXnrUkvPEqYdfXT2wSeLWDT9tqg6zPDD1L9eGYMx2Dboi"}
+    },
+    {
+      "Name": "2_metric.txt",
+      "Size": 13,
+      "Cid": {"/": "QmQbmxyRYtAYdbX2KGAcptnYwcYDMkTn4jQiDipWogKAGo"}
+    }
+  ]
+}

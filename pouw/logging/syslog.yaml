@@ -1,0 +1,11 @@
+appenders:
+  file:
+    kind: file
+    path: "logs/log_file.log"
+    encoder:
+      pattern: "{h({l:5.5})} | {({M}:{L}):20.30} | {m}{n}"
+
+root:
+  level: trace
+  appenders:
+    - file

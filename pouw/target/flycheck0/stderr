@@ -1,0 +1,324 @@
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+   0.489877486s  INFO prepare_target{force=false package_id=pouw-engine v1.0.0 (/Users/idgest/Downloads/DP_MonikaPintekova/pouw) target="pouw-engine"}: cargo::core::compiler::fingerprint: fingerprint error for pouw-engine v1.0.0 (/Users/idgest/Downloads/DP_MonikaPintekova/pouw)/Check { test: false }/TargetInner { name: "pouw-engine", doc: true, ..: with_path("/Users/idgest/Downloads/DP_MonikaPintekova/pouw/src/main.rs", Edition2021) }
+   0.489914892s  INFO prepare_target{force=false package_id=pouw-engine v1.0.0 (/Users/idgest/Downloads/DP_MonikaPintekova/pouw) target="pouw-engine"}: cargo::core::compiler::fingerprint:     err: failed to read `/Users/idgest/Downloads/DP_MonikaPintekova/pouw/target/debug/.fingerprint/pouw-engine-340d137fbafa65c7/bin-pouw-engine`
+
+Caused by:
+    No such file or directory (os error 2)
+
+Stack backtrace:
+   0: std::backtrace::Backtrace::create
+   1: std::backtrace::Backtrace::capture
+   2: cargo_util::paths::read_bytes
+   3: cargo_util::paths::read
+   4: cargo::core::compiler::fingerprint::_compare_old_fingerprint
+   5: cargo::core::compiler::fingerprint::prepare_target
+   6: cargo::core::compiler::compile
+   7: <cargo::core::compiler::build_runner::BuildRunner>::compile
+   8: cargo::ops::cargo_compile::compile_ws
+   9: cargo::ops::cargo_compile::compile_with_exec
+  10: cargo::ops::cargo_compile::compile
+  11: cargo::commands::check::exec
+  12: <cargo::cli::Exec>::exec
+  13: cargo::main
+  14: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+  15: std::rt::lang_start::<()>::{closure#0}
+  16: std::rt::lang_start_internal
+  17: _main
+  18: <unknown>
+   0.558002184s  INFO prepare_target{force=false package_id=sawtooth-sdk v0.5.2 target="sawtooth_sdk"}: cargo::core::compiler::fingerprint: fingerprint error for sawtooth-sdk v0.5.2/Check { test: false }/TargetInner { name_inferred: true, ..: lib_target("sawtooth_sdk", ["lib"], "/Users/idgest/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sawtooth-sdk-0.5.2/src/lib.rs", Edition2018) }
+   0.558046194s  INFO prepare_target{force=false package_id=sawtooth-sdk v0.5.2 target="sawtooth_sdk"}: cargo::core::compiler::fingerprint:     err: failed to read `/Users/idgest/Downloads/DP_MonikaPintekova/pouw/target/debug/.fingerprint/sawtooth-sdk-474131effce818eb/lib-sawtooth_sdk`
+
+Caused by:
+    No such file or directory (os error 2)
+
+Stack backtrace:
+   0: std::backtrace::Backtrace::create
+   1: std::backtrace::Backtrace::capture
+   2: cargo_util::paths::read_bytes
+   3: cargo_util::paths::read
+   4: cargo::core::compiler::fingerprint::_compare_old_fingerprint
+   5: cargo::core::compiler::fingerprint::prepare_target
+   6: cargo::core::compiler::compile
+   7: cargo::core::compiler::compile
+   8: <cargo::core::compiler::build_runner::BuildRunner>::compile
+   9: cargo::ops::cargo_compile::compile_ws
+  10: cargo::ops::cargo_compile::compile_with_exec
+  11: cargo::ops::cargo_compile::compile
+  12: cargo::commands::check::exec
+  13: <cargo::cli::Exec>::exec
+  14: cargo::main
+  15: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+  16: std::rt::lang_start::<()>::{closure#0}
+  17: std::rt::lang_start_internal
+  18: _main
+  19: <unknown>
+   0.563074590s  INFO prepare_target{force=false package_id=sawtooth-sdk v0.5.2 target="build-script-build"}: cargo::core::compiler::fingerprint: fingerprint error for sawtooth-sdk v0.5.2/RunCustomBuild/TargetInner { ..: custom_build_target("build-script-build", "/Users/idgest/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sawtooth-sdk-0.5.2/build.rs", Edition2018) }
+   0.563086912s  INFO prepare_target{force=false package_id=sawtooth-sdk v0.5.2 target="build-script-build"}: cargo::core::compiler::fingerprint:     err: failed to read `/Users/idgest/Downloads/DP_MonikaPintekova/pouw/target/debug/.fingerprint/sawtooth-sdk-2d3273e24ac8299e/run-build-script-build-script-build`
+
+Caused by:
+    No such file or directory (os error 2)
+
+Stack backtrace:
+   0: std::backtrace::Backtrace::create
+   1: std::backtrace::Backtrace::capture
+   2: cargo_util::paths::read_bytes
+   3: cargo_util::paths::read
+   4: cargo::core::compiler::fingerprint::_compare_old_fingerprint
+   5: cargo::core::compiler::fingerprint::prepare_target
+   6: cargo::core::compiler::custom_build::build_work
+   7: cargo::core::compiler::compile
+   8: cargo::core::compiler::compile
+   9: cargo::core::compiler::compile
+  10: <cargo::core::compiler::build_runner::BuildRunner>::compile
+  11: cargo::ops::cargo_compile::compile_ws
+  12: cargo::ops::cargo_compile::compile_with_exec
+  13: cargo::ops::cargo_compile::compile
+  14: cargo::commands::check::exec
+  15: <cargo::cli::Exec>::exec
+  16: cargo::main
+  17: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+  18: std::rt::lang_start::<()>::{closure#0}
+  19: std::rt::lang_start_internal
+  20: _main
+  21: <unknown>
+   0.574248850s  INFO prepare_target{force=false package_id=zmq v0.9.2 target="zmq"}: cargo::core::compiler::fingerprint: fingerprint error for zmq v0.9.2/Check { test: false }/TargetInner { name_inferred: true, ..: lib_target("zmq", ["lib"], "/Users/idgest/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/zmq-0.9.2/src/lib.rs", Edition2018) }
+   0.574269117s  INFO prepare_target{force=false package_id=zmq v0.9.2 target="zmq"}: cargo::core::compiler::fingerprint:     err: failed to read `/Users/idgest/Downloads/DP_MonikaPintekova/pouw/target/debug/.fingerprint/zmq-aa19ca87f240cff1/lib-zmq`
+
+Caused by:
+    No such file or directory (os error 2)
+
+Stack backtrace:
+   0: std::backtrace::Backtrace::create
+   1: std::backtrace::Backtrace::capture
+   2: cargo_util::paths::read_bytes
+   3: cargo_util::paths::read
+   4: cargo::core::compiler::fingerprint::_compare_old_fingerprint
+   5: cargo::core::compiler::fingerprint::prepare_target
+   6: cargo::core::compiler::compile
+   7: cargo::core::compiler::compile
+   8: cargo::core::compiler::compile
+   9: <cargo::core::compiler::build_runner::BuildRunner>::compile
+  10: cargo::ops::cargo_compile::compile_ws
+  11: cargo::ops::cargo_compile::compile_with_exec
+  12: cargo::ops::cargo_compile::compile
+  13: cargo::commands::check::exec
+  14: <cargo::cli::Exec>::exec
+  15: cargo::main
+  16: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+  17: std::rt::lang_start::<()>::{closure#0}
+  18: std::rt::lang_start_internal
+  19: _main
+  20: <unknown>
+   0.574729530s  INFO prepare_target{force=false package_id=zmq v0.9.2 target="build-script-build"}: cargo::core::compiler::fingerprint: fingerprint error for zmq v0.9.2/RunCustomBuild/TargetInner { ..: custom_build_target("build-script-build", "/Users/idgest/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/zmq-0.9.2/build.rs", Edition2018) }
+   0.574739491s  INFO prepare_target{force=false package_id=zmq v0.9.2 target="build-script-build"}: cargo::core::compiler::fingerprint:     err: failed to read `/Users/idgest/Downloads/DP_MonikaPintekova/pouw/target/debug/.fingerprint/zmq-b81d4e170d4c4c99/run-build-script-build-script-build`
+
+Caused by:
+    No such file or directory (os error 2)
+
+Stack backtrace:
+   0: std::backtrace::Backtrace::create
+   1: std::backtrace::Backtrace::capture
+   2: cargo_util::paths::read_bytes
+   3: cargo_util::paths::read
+   4: cargo::core::compiler::fingerprint::_compare_old_fingerprint
+   5: cargo::core::compiler::fingerprint::prepare_target
+   6: cargo::core::compiler::custom_build::build_work
+   7: cargo::core::compiler::compile
+   8: cargo::core::compiler::compile
+   9: cargo::core::compiler::compile
+  10: cargo::core::compiler::compile
+  11: <cargo::core::compiler::build_runner::BuildRunner>::compile
+  12: cargo::ops::cargo_compile::compile_ws
+  13: cargo::ops::cargo_compile::compile_with_exec
+  14: cargo::ops::cargo_compile::compile
+  15: cargo::commands::check::exec
+  16: <cargo::cli::Exec>::exec
+  17: cargo::main
+  18: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+  19: std::rt::lang_start::<()>::{closure#0}
+  20: std::rt::lang_start_internal
+  21: _main
+  22: <unknown>
+   0.575316232s  INFO prepare_target{force=false package_id=zmq-sys v0.11.0 target="build-script-main"}: cargo::core::compiler::fingerprint: fingerprint error for zmq-sys v0.11.0/RunCustomBuild/TargetInner { ..: custom_build_target("build-script-main", "/Users/idgest/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/zmq-sys-0.11.0/build/main.rs", Edition2015) }
+   0.575326229s  INFO prepare_target{force=false package_id=zmq-sys v0.11.0 target="build-script-main"}: cargo::core::compiler::fingerprint:     err: failed to read `/Users/idgest/Downloads/DP_MonikaPintekova/pouw/target/debug/.fingerprint/zmq-sys-88b0684b0e77e67d/run-build-script-build-script-main`
+
+Caused by:
+    No such file or directory (os error 2)
+
+Stack backtrace:
+   0: std::backtrace::Backtrace::create
+   1: std::backtrace::Backtrace::capture
+   2: cargo_util::paths::read_bytes
+   3: cargo_util::paths::read
+   4: cargo::core::compiler::fingerprint::_compare_old_fingerprint
+   5: cargo::core::compiler::fingerprint::prepare_target
+   6: cargo::core::compiler::custom_build::build_work
+   7: cargo::core::compiler::compile
+   8: cargo::core::compiler::compile
+   9: cargo::core::compiler::compile
+  10: cargo::core::compiler::compile
+  11: cargo::core::compiler::compile
+  12: <cargo::core::compiler::build_runner::BuildRunner>::compile
+  13: cargo::ops::cargo_compile::compile_ws
+  14: cargo::ops::cargo_compile::compile_with_exec
+  15: cargo::ops::cargo_compile::compile
+  16: cargo::commands::check::exec
+  17: <cargo::cli::Exec>::exec
+  18: cargo::main
+  19: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+  20: std::rt::lang_start::<()>::{closure#0}
+  21: std::rt::lang_start_internal
+  22: _main
+  23: <unknown>
+   0.576488182s  INFO prepare_target{force=false package_id=zmq-sys v0.11.0 target="zmq_sys"}: cargo::core::compiler::fingerprint: fingerprint error for zmq-sys v0.11.0/Check { test: false }/TargetInner { name_inferred: true, ..: lib_target("zmq_sys", ["lib"], "/Users/idgest/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/zmq-sys-0.11.0/src/lib.rs", Edition2015) }
+   0.576510989s  INFO prepare_target{force=false package_id=zmq-sys v0.11.0 target="zmq_sys"}: cargo::core::compiler::fingerprint:     err: failed to read `/Users/idgest/Downloads/DP_MonikaPintekova/pouw/target/debug/.fingerprint/zmq-sys-a95b7f5d2988ee68/lib-zmq_sys`
+
+Caused by:
+    No such file or directory (os error 2)
+
+Stack backtrace:
+   0: std::backtrace::Backtrace::create
+   1: std::backtrace::Backtrace::capture
+   2: cargo_util::paths::read_bytes
+   3: cargo_util::paths::read
+   4: cargo::core::compiler::fingerprint::_compare_old_fingerprint
+   5: cargo::core::compiler::fingerprint::prepare_target
+   6: cargo::core::compiler::compile
+   7: cargo::core::compiler::compile
+   8: cargo::core::compiler::compile
+   9: cargo::core::compiler::compile
+  10: <cargo::core::compiler::build_runner::BuildRunner>::compile
+  11: cargo::ops::cargo_compile::compile_ws
+  12: cargo::ops::cargo_compile::compile_with_exec
+  13: cargo::ops::cargo_compile::compile
+  14: cargo::commands::check::exec
+  15: <cargo::cli::Exec>::exec
+  16: cargo::main
+  17: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+  18: std::rt::lang_start::<()>::{closure#0}
+  19: std::rt::lang_start_internal
+  20: _main
+  21: <unknown>
+   0.585671006s  INFO prepare_target{force=false package_id=pouw-engine v1.0.0 (/Users/idgest/Downloads/DP_MonikaPintekova/pouw) target="pouw-engine"}: cargo::core::compiler::fingerprint: fingerprint error for pouw-engine v1.0.0 (/Users/idgest/Downloads/DP_MonikaPintekova/pouw)/Check { test: true }/TargetInner { name: "pouw-engine", doc: true, ..: with_path("/Users/idgest/Downloads/DP_MonikaPintekova/pouw/src/main.rs", Edition2021) }
+   0.585686017s  INFO prepare_target{force=false package_id=pouw-engine v1.0.0 (/Users/idgest/Downloads/DP_MonikaPintekova/pouw) target="pouw-engine"}: cargo::core::compiler::fingerprint:     err: failed to read `/Users/idgest/Downloads/DP_MonikaPintekova/pouw/target/debug/.fingerprint/pouw-engine-4f896e39a92c6a06/test-bin-pouw-engine`
+
+Caused by:
+    No such file or directory (os error 2)
+
+Stack backtrace:
+   0: std::backtrace::Backtrace::create
+   1: std::backtrace::Backtrace::capture
+   2: cargo_util::paths::read_bytes
+   3: cargo_util::paths::read
+   4: cargo::core::compiler::fingerprint::_compare_old_fingerprint
+   5: cargo::core::compiler::fingerprint::prepare_target
+   6: cargo::core::compiler::compile
+   7: <cargo::core::compiler::build_runner::BuildRunner>::compile
+   8: cargo::ops::cargo_compile::compile_ws
+   9: cargo::ops::cargo_compile::compile_with_exec
+  10: cargo::ops::cargo_compile::compile
+  11: cargo::commands::check::exec
+  12: <cargo::cli::Exec>::exec
+  13: cargo::main
+  14: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+  15: std::rt::lang_start::<()>::{closure#0}
+  16: std::rt::lang_start_internal
+  17: _main
+  18: <unknown>
+   Compiling zmq-sys v0.11.0
+   Compiling sawtooth-sdk v0.5.2
+error: failed to run custom build command for `zmq-sys v0.11.0`
+note: To improve backtraces for build dependencies, set the CARGO_PROFILE_DEV_BUILD_OVERRIDE_DEBUG=true environment variable to enable debug information generation.
+
+Caused by:
+  process didn't exit successfully: `/Users/idgest/Downloads/DP_MonikaPintekova/pouw/target/debug/build/zmq-sys-4f20246a1fea4eb2/build-script-main` (exit status: 101)
+  --- stdout
+  cargo:rerun-if-env-changed=LIBZMQ_NO_PKG_CONFIG
+  cargo:rerun-if-env-changed=PKG_CONFIG_x86_64-apple-darwin
+  cargo:rerun-if-env-changed=PKG_CONFIG_x86_64_apple_darwin
+  cargo:rerun-if-env-changed=HOST_PKG_CONFIG
+  cargo:rerun-if-env-changed=PKG_CONFIG
+  cargo:rerun-if-env-changed=LIBZMQ_STATIC
+  cargo:rerun-if-env-changed=LIBZMQ_DYNAMIC
+  cargo:rerun-if-env-changed=PKG_CONFIG_ALL_STATIC
+  cargo:rerun-if-env-changed=PKG_CONFIG_ALL_DYNAMIC
+  cargo:rerun-if-env-changed=PKG_CONFIG_PATH_x86_64-apple-darwin
+  cargo:rerun-if-env-changed=PKG_CONFIG_PATH_x86_64_apple_darwin
+  cargo:rerun-if-env-changed=HOST_PKG_CONFIG_PATH
+  cargo:rerun-if-env-changed=PKG_CONFIG_PATH
+  cargo:rerun-if-env-changed=PKG_CONFIG_LIBDIR_x86_64-apple-darwin
+  cargo:rerun-if-env-changed=PKG_CONFIG_LIBDIR_x86_64_apple_darwin
+  cargo:rerun-if-env-changed=HOST_PKG_CONFIG_LIBDIR
+  cargo:rerun-if-env-changed=PKG_CONFIG_LIBDIR
+  cargo:rerun-if-env-changed=PKG_CONFIG_SYSROOT_DIR_x86_64-apple-darwin
+  cargo:rerun-if-env-changed=PKG_CONFIG_SYSROOT_DIR_x86_64_apple_darwin
+  cargo:rerun-if-env-changed=HOST_PKG_CONFIG_SYSROOT_DIR
+  cargo:rerun-if-env-changed=PKG_CONFIG_SYSROOT_DIR
+  cargo:rerun-if-env-changed=LIBZMQ_STATIC
+  cargo:rerun-if-env-changed=LIBZMQ_DYNAMIC
+  cargo:rerun-if-env-changed=PKG_CONFIG_ALL_STATIC
+  cargo:rerun-if-env-changed=PKG_CONFIG_ALL_DYNAMIC
+  cargo:rerun-if-env-changed=PKG_CONFIG_PATH_x86_64-apple-darwin
+  cargo:rerun-if-env-changed=PKG_CONFIG_PATH_x86_64_apple_darwin
+  cargo:rerun-if-env-changed=HOST_PKG_CONFIG_PATH
+  cargo:rerun-if-env-changed=PKG_CONFIG_PATH
+  cargo:rerun-if-env-changed=PKG_CONFIG_LIBDIR_x86_64-apple-darwin
+  cargo:rerun-if-env-changed=PKG_CONFIG_LIBDIR_x86_64_apple_darwin
+  cargo:rerun-if-env-changed=HOST_PKG_CONFIG_LIBDIR
+  cargo:rerun-if-env-changed=PKG_CONFIG_LIBDIR
+  cargo:rerun-if-env-changed=PKG_CONFIG_SYSROOT_DIR_x86_64-apple-darwin
+  cargo:rerun-if-env-changed=PKG_CONFIG_SYSROOT_DIR_x86_64_apple_darwin
+  cargo:rerun-if-env-changed=HOST_PKG_CONFIG_SYSROOT_DIR
+  cargo:rerun-if-env-changed=PKG_CONFIG_SYSROOT_DIR
+
+  --- stderr
+
+  thread 'main' (2025939) panicked at /Users/idgest/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/zmq-sys-0.11.0/build/pkg_config.rs:26:17:
+  Unable to locate libzmq:
+  Could not run `PKG_CONFIG_ALLOW_SYSTEM_LIBS=1 PKG_CONFIG_ALLOW_SYSTEM_CFLAGS=1 pkg-config --libs --cflags libzmq 'libzmq >= 4.1'`
+  The pkg-config command could not be found.
+
+  Most likely, you need to install a pkg-config package for your OS.
+  Try `brew install pkgconf` if you have Homebrew.
+
+  If you've already installed it, ensure the pkg-config command is one of the
+  directories in the PATH environment variable.
+
+  If you did not expect this build to link to a pre-installed system library,
+  then check documentation of the zmq-sys crate for an option to
+  build the library from source, or disable features or dependencies
+  that require pkg-config.
+  stack backtrace:
+     0: __rustc::rust_begin_unwind
+               at /rustc/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/std/src/panicking.rs:698:5
+     1: core::panicking::panic_fmt
+               at /rustc/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/core/src/panicking.rs:75:14
+     2: build_script_main::find::configure
+     3: build_script_main::main
+     4: core::ops::function::FnOnce::call_once
+  note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+warning: build failed, waiting for other jobs to finish...
+error: failed to run custom build command for `sawtooth-sdk v0.5.2`
+note: To improve backtraces for build dependencies, set the CARGO_PROFILE_DEV_BUILD_OVERRIDE_DEBUG=true environment variable to enable debug information generation.
+
+Caused by:
+  process didn't exit successfully: `/Users/idgest/Downloads/DP_MonikaPintekova/pouw/target/debug/build/sawtooth-sdk-db3942126ce74433/build-script-build` (exit status: 101)
+  --- stdout
+  ["protos/authorization.proto", "protos/batch.proto", "protos/block.proto", "protos/block_info.proto", "protos/client_batch.proto", "protos/client_batch_submit.proto", "protos/client_block.proto", "protos/client_event.proto", "protos/client_list_control.proto", "protos/client_peers.proto", "protos/client_receipt.proto", "protos/client_state.proto", "protos/client_status.proto", "protos/client_transaction.proto", "protos/consensus.proto", "protos/events.proto", "protos/genesis.proto", "protos/identity.proto", "protos/merkle.proto", "protos/network.proto", "protos/processor.proto", "protos/setting.proto", "protos/state_context.proto", "protos/transaction.proto", "protos/transaction_receipt.proto", "protos/validator.proto"]
+
+  --- stderr
+
+  thread 'main' (2025949) panicked at /Users/idgest/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/protoc-2.28.0/src/lib.rs:209:17:
+  protoc binary not found: cannot find binary path
+  stack backtrace:
+     0: __rustc::rust_begin_unwind
+               at /rustc/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/std/src/panicking.rs:698:5
+     1: core::panicking::panic_fmt
+               at /rustc/ed61e7d7e242494fb7057f2657300d9e77bb4fcb/library/core/src/panicking.rs:75:14
+     2: protoc::Protoc::from_env_path
+     3: protoc_rust::Codegen::run
+     4: build_script_build::main
+     5: core::ops::function::FnOnce::call_once
+  note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.

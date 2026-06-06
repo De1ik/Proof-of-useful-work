@@ -1,0 +1,1 @@
+{"rustc":10849499179769641996,"features":"[\"default\", \"std\"]","declared_features":"[\"default\", \"std\"]","target":10248144769085601448,"profile":8276155916380437441,"path":13535355618338976043,"deps":[],"local":[{"CheckDepInfo":{"dep_info":"debug/.fingerprint/fnv-e49685f09f1b14c2/dep-lib-fnv","checksum":false}}],"rustflags":[],"config":2069994364910194474,"compile_kind":0}

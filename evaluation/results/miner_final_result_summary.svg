@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="980" viewBox="0 0 1800 980">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="36" y="48" font-family="Arial" font-size="34" font-weight="700" fill="#111827">Final Result Summary</text>
+<text x="36" y="80" font-family="Arial" font-size="18" fill="#4b5563">Real validator metrics and measured training time; winner is the first validated block that satisfies the threshold.</text>
+<line x1="120" y1="140" x2="120" y2="680" stroke="#111827" stroke-width="1.5"/>
+<line x1="120" y1="680" x2="1200" y2="680" stroke="#111827" stroke-width="1.5"/>
+<line x1="120" y1="680.0" x2="1200" y2="680.0" stroke="#e5e7eb"/>
+<text x="104" y="686.0" font-family="Arial" font-size="16" font-weight="400" fill="#4b5563" text-anchor="end">0</text>
+<line x1="120" y1="572.0" x2="1200" y2="572.0" stroke="#e5e7eb"/>
+<text x="104" y="578.0" font-family="Arial" font-size="16" font-weight="400" fill="#4b5563" text-anchor="end">0.22</text>
+<line x1="120" y1="464.0" x2="1200" y2="464.0" stroke="#e5e7eb"/>
+<text x="104" y="470.0" font-family="Arial" font-size="16" font-weight="400" fill="#4b5563" text-anchor="end">0.44</text>
+<line x1="120" y1="356.0" x2="1200" y2="356.0" stroke="#e5e7eb"/>
+<text x="104" y="362.0" font-family="Arial" font-size="16" font-weight="400" fill="#4b5563" text-anchor="end">0.66</text>
+<line x1="120" y1="248.0" x2="1200" y2="248.0" stroke="#e5e7eb"/>
+<text x="104" y="254.0" font-family="Arial" font-size="16" font-weight="400" fill="#4b5563" text-anchor="end">0.88</text>
+<line x1="120" y1="140.0" x2="1200" y2="140.0" stroke="#e5e7eb"/>
+<text x="104" y="146.0" font-family="Arial" font-size="16" font-weight="400" fill="#4b5563" text-anchor="end">1.1</text>
+<line x1="120" y1="213.6" x2="1200" y2="213.6" stroke="#2563eb" stroke-dasharray="10 8" stroke-width="2"/>
+<text x="1190" y="201.63636363636368" font-family="Arial" font-size="16" font-weight="400" fill="#1d4ed8" text-anchor="end">threshold 0.95</text>
+<text transform="translate(48 410.0) rotate(-90)" font-family="Arial" font-size="20" font-weight="400" fill="#111827" text-anchor="middle">accuracy / normalized time</text>
+<rect x="161.0" y="370.9" width="86" height="309.1" fill="#2171b5"/>
+<rect x="263.0" y="197.5" width="86" height="482.5" fill="#f97316"/>
+<text x="204.0" y="356.90909090909093" font-family="Arial" font-size="17" font-weight="700" fill="#111827" text-anchor="middle">0.6296</text>
+<text x="306.0" y="183.48819531665083" font-family="Arial" font-size="17" font-weight="700" fill="#111827" text-anchor="middle">39.00 s</text>
+<text x="255.0" y="722" font-family="Arial" font-size="22" font-weight="700" fill="#111827" text-anchor="middle">Miner A</text>
+<text x="255.0" y="748" font-family="Arial" font-size="15" font-weight="400" fill="#6b7280" text-anchor="middle">node-0</text>
+<rect x="431.0" y="211.8" width="86" height="468.2" fill="#2171b5"/>
+<rect x="533.0" y="584.3" width="86" height="95.7" fill="#f97316"/>
+<text x="474.0" y="197.8181818181818" font-family="Arial" font-size="17" font-weight="700" fill="#111827" text-anchor="middle">0.9537</text>
+<text x="576.0" y="570.2911478915026" font-family="Arial" font-size="17" font-weight="700" fill="#111827" text-anchor="middle">7.74 s</text>
+<text x="525.0" y="722" font-family="Arial" font-size="22" font-weight="700" fill="#111827" text-anchor="middle">Miner B</text>
+<text x="525.0" y="748" font-family="Arial" font-size="15" font-weight="400" fill="#6b7280" text-anchor="middle">node-1</text>
+<rect x="701.0" y="351.8" width="86" height="328.2" fill="#2171b5"/>
+<rect x="803.0" y="203.8" width="86" height="476.2" fill="#f97316"/>
+<text x="744.0" y="337.81818181818187" font-family="Arial" font-size="17" font-weight="700" fill="#111827" text-anchor="middle">0.6685</text>
+<text x="846.0" y="189.77689460995066" font-family="Arial" font-size="17" font-weight="700" fill="#111827" text-anchor="middle">38.49 s</text>
+<text x="795.0" y="722" font-family="Arial" font-size="22" font-weight="700" fill="#111827" text-anchor="middle">Miner C</text>
+<text x="795.0" y="748" font-family="Arial" font-size="15" font-weight="400" fill="#6b7280" text-anchor="middle">node-2</text>
+<rect x="971.0" y="417.3" width="86" height="262.7" fill="#2171b5"/>
+<rect x="1073.0" y="189.1" width="86" height="490.9" fill="#f97316"/>
+<text x="1014.0" y="403.27272727272725" font-family="Arial" font-size="17" font-weight="700" fill="#111827" text-anchor="middle">0.5352</text>
+<text x="1116.0" y="175.09090909090912" font-family="Arial" font-size="17" font-weight="700" fill="#111827" text-anchor="middle">39.68 s</text>
+<text x="1065.0" y="722" font-family="Arial" font-size="22" font-weight="700" fill="#111827" text-anchor="middle">Miner D</text>
+<text x="1065.0" y="748" font-family="Arial" font-size="15" font-weight="400" fill="#6b7280" text-anchor="middle">node-3</text>
+<rect x="380" y="785" width="22" height="22" fill="#2171b5"/>
+<text x="416" y="803" font-family="Arial" font-size="18" font-weight="400" fill="#111827" text-anchor="start">Final validation accuracy</text>
+<rect x="730" y="785" width="22" height="22" fill="#f97316"/>
+<text x="766" y="803" font-family="Arial" font-size="18" font-weight="400" fill="#111827" text-anchor="start">Training time / maximum time</text>
+<text x="1285" y="118" font-family="Arial" font-size="24" font-weight="700" fill="#111827" text-anchor="start">Hyperparameters per miner</text>
+<rect x="1285" y="140" width="500" height="160" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5"/>
+<text x="1305" y="174" font-family="Arial" font-size="22" font-weight="700" fill="#2563eb" text-anchor="start">Miner A</text>
+<text x="1307" y="206" font-family="Arial" font-size="16" font-weight="400" fill="#111827" text-anchor="start">lr=0.003, batch=48, hidden=(5,3)</text>
+<text x="1307" y="234" font-family="Arial" font-size="16" font-weight="400" fill="#111827" text-anchor="start">wd=0.005, delay=2200 ms, max_epochs=180</text>
+<text x="1307" y="265" font-family="Arial" font-size="15" font-weight="400" fill="#111827" text-anchor="start">stop: stopped by winner, epoch 16</text>
+<text x="1307" y="288" font-family="Arial" font-size="14" font-weight="400" fill="#6b7280" text-anchor="start">model CID: QmXacQBc87...38w7e4</text>
+<rect x="1285" y="312" width="500" height="160" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5"/>
+<text x="1305" y="346" font-family="Arial" font-size="22" font-weight="700" fill="#c05621" text-anchor="start">Miner B</text>
+<text x="1307" y="378" font-family="Arial" font-size="16" font-weight="400" fill="#111827" text-anchor="start">lr=0.045, batch=24, hidden=(18,10)</text>
+<text x="1307" y="406" font-family="Arial" font-size="16" font-weight="400" fill="#111827" text-anchor="start">wd=0.0005, delay=900 ms, max_epochs=180</text>
+<text x="1307" y="437" font-family="Arial" font-size="15" font-weight="400" fill="#111827" text-anchor="start">stop: threshold reached, epoch 4</text>
+<text x="1307" y="460" font-family="Arial" font-size="14" font-weight="400" fill="#6b7280" text-anchor="start">model CID: QmXacQBc87...38w7e4</text>
+<rect x="1285" y="484" width="500" height="160" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5"/>
+<text x="1305" y="518" font-family="Arial" font-size="22" font-weight="700" fill="#2f855a" text-anchor="start">Miner C</text>
+<text x="1307" y="550" font-family="Arial" font-size="16" font-weight="400" fill="#111827" text-anchor="start">lr=0.0035, batch=40, hidden=(8,4)</text>
+<text x="1307" y="578" font-family="Arial" font-size="16" font-weight="400" fill="#111827" text-anchor="start">wd=0.003, delay=2400 ms, max_epochs=180</text>
+<text x="1307" y="609" font-family="Arial" font-size="15" font-weight="400" fill="#111827" text-anchor="start">stop: stopped by winner, epoch 14</text>
+<text x="1307" y="632" font-family="Arial" font-size="14" font-weight="400" fill="#6b7280" text-anchor="start">model CID: QmXacQBc87...38w7e4</text>
+<rect x="1285" y="656" width="500" height="160" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5"/>
+<text x="1305" y="690" font-family="Arial" font-size="22" font-weight="700" fill="#dc2626" text-anchor="start">Miner D</text>
+<text x="1307" y="722" font-family="Arial" font-size="16" font-weight="400" fill="#111827" text-anchor="start">lr=0.0022, batch=36, hidden=(6,3)</text>
+<text x="1307" y="750" font-family="Arial" font-size="16" font-weight="400" fill="#111827" text-anchor="start">wd=0.0055, delay=2600 ms, max_epochs=180</text>
+<text x="1307" y="781" font-family="Arial" font-size="15" font-weight="400" fill="#111827" text-anchor="start">stop: stopped by winner, epoch 14</text>
+<text x="1307" y="804" font-family="Arial" font-size="14" font-weight="400" fill="#6b7280" text-anchor="start">model CID: QmXacQBc87...38w7e4</text>
+<rect x="70" y="850" width="1660" height="105" rx="7" fill="#f8fafc" stroke="#2563eb" stroke-width="2.5"/>
+<text x="102" y="886" font-family="Arial" font-size="20" font-weight="700" fill="#111827" text-anchor="start">Threshold: 0.95 (max)</text>
+<text x="102" y="922" font-family="Arial" font-size="21" font-weight="700" fill="#1d4ed8" text-anchor="start">Winner: Miner B first satisfied the threshold at epoch 4; validated accuracy=0.9537.</text>
+</svg>

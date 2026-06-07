@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="980" viewBox="0 0 1800 980">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="36" y="48" font-family="Arial" font-size="34" font-weight="700" fill="#111827">Validation Accuracy by Miner</text>
+<text x="36" y="80" font-family="Arial" font-size="18" fill="#4b5563">Real per-epoch values recorded during mlp-classifier training; no synthetic interpolation.</text>
+<line x1="120" y1="140" x2="120" y2="855" stroke="#111827" stroke-width="1.5"/>
+<line x1="120" y1="855" x2="1280" y2="855" stroke="#111827" stroke-width="1.5"/>
+<line x1="120" y1="855.0" x2="1280" y2="855.0" stroke="#e5e7eb"/>
+<text x="104" y="861.0" font-family="Arial" font-size="16" font-weight="400" fill="#4b5563" text-anchor="end">0</text>
+<line x1="120" y1="712.0" x2="1280" y2="712.0" stroke="#e5e7eb"/>
+<text x="104" y="718.0" font-family="Arial" font-size="16" font-weight="400" fill="#4b5563" text-anchor="end">0.2</text>
+<line x1="120" y1="569.0" x2="1280" y2="569.0" stroke="#e5e7eb"/>
+<text x="104" y="575.0" font-family="Arial" font-size="16" font-weight="400" fill="#4b5563" text-anchor="end">0.4</text>
+<line x1="120" y1="426.0" x2="1280" y2="426.0" stroke="#e5e7eb"/>
+<text x="104" y="432.0" font-family="Arial" font-size="16" font-weight="400" fill="#4b5563" text-anchor="end">0.6</text>
+<line x1="120" y1="283.0" x2="1280" y2="283.0" stroke="#e5e7eb"/>
+<text x="104" y="289.0" font-family="Arial" font-size="16" font-weight="400" fill="#4b5563" text-anchor="end">0.8</text>
+<line x1="120" y1="140.0" x2="1280" y2="140.0" stroke="#e5e7eb"/>
+<text x="104" y="146.0" font-family="Arial" font-size="16" font-weight="400" fill="#4b5563" text-anchor="end">1</text>
+<line x1="120.0" y1="140" x2="120.0" y2="855" stroke="#f3f4f6"/>
+<text x="120.0" y="889" font-family="Arial" font-size="16" font-weight="400" fill="#4b5563" text-anchor="middle">1</text>
+<line x1="274.7" y1="140" x2="274.7" y2="855" stroke="#f3f4f6"/>
+<text x="274.66666666666663" y="889" font-family="Arial" font-size="16" font-weight="400" fill="#4b5563" text-anchor="middle">3</text>
+<line x1="429.3" y1="140" x2="429.3" y2="855" stroke="#f3f4f6"/>
+<text x="429.3333333333333" y="889" font-family="Arial" font-size="16" font-weight="400" fill="#4b5563" text-anchor="middle">5</text>
+<line x1="584.0" y1="140" x2="584.0" y2="855" stroke="#f3f4f6"/>
+<text x="584.0" y="889" font-family="Arial" font-size="16" font-weight="400" fill="#4b5563" text-anchor="middle">7</text>
+<line x1="738.7" y1="140" x2="738.7" y2="855" stroke="#f3f4f6"/>
+<text x="738.6666666666666" y="889" font-family="Arial" font-size="16" font-weight="400" fill="#4b5563" text-anchor="middle">9</text>
+<line x1="893.3" y1="140" x2="893.3" y2="855" stroke="#f3f4f6"/>
+<text x="893.3333333333333" y="889" font-family="Arial" font-size="16" font-weight="400" fill="#4b5563" text-anchor="middle">11</text>
+<line x1="1048.0" y1="140" x2="1048.0" y2="855" stroke="#f3f4f6"/>
+<text x="1048.0" y="889" font-family="Arial" font-size="16" font-weight="400" fill="#4b5563" text-anchor="middle">13</text>
+<line x1="1202.7" y1="140" x2="1202.7" y2="855" stroke="#f3f4f6"/>
+<text x="1202.6666666666667" y="889" font-family="Arial" font-size="16" font-weight="400" fill="#4b5563" text-anchor="middle">15</text>
+<text transform="translate(48 497.5) rotate(-90)" font-family="Arial" font-size="20" font-weight="400" fill="#111827" text-anchor="middle">validation accuracy</text>
+<text x="700.0" y="940" font-family="Arial" font-size="20" font-weight="400" fill="#111827" text-anchor="middle">epoch</text>
+<line x1="120" y1="175.8" x2="1280" y2="175.8" stroke="#2563eb" stroke-dasharray="10 8" stroke-width="2"/>
+<text x="1270" y="163.75" font-family="Arial" font-size="16" font-weight="400" fill="#1d4ed8" text-anchor="end">threshold 0.95</text>
+<line x1="352.0" y1="140" x2="352.0" y2="855" stroke="#111827" stroke-dasharray="5 6" stroke-width="2"/>
+<text x="364.0" y="170" font-family="Arial" font-size="18" font-weight="700" fill="#111827" text-anchor="start">winner threshold epoch 4</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" points="120.0,759.7 197.3,758.3 274.7,759.7 352.0,759.7 429.3,759.7 506.7,759.7 584.0,765.0 661.3,772.9 738.7,763.6 816.0,742.5 893.3,672.3 970.7,612.7 1048.0,472.3 1125.3,441.9 1202.7,441.9 1280.0,404.8"/>
+<circle cx="120.0" cy="759.7" r="5.5" fill="#2563eb"/>
+<circle cx="197.3" cy="758.3" r="5.5" fill="#2563eb"/>
+<circle cx="274.7" cy="759.7" r="5.5" fill="#2563eb"/>
+<circle cx="352.0" cy="759.7" r="5.5" fill="#2563eb"/>
+<circle cx="429.3" cy="759.7" r="5.5" fill="#2563eb"/>
+<circle cx="506.7" cy="759.7" r="5.5" fill="#2563eb"/>
+<circle cx="584.0" cy="765.0" r="5.5" fill="#2563eb"/>
+<circle cx="661.3" cy="772.9" r="5.5" fill="#2563eb"/>
+<circle cx="738.7" cy="763.6" r="5.5" fill="#2563eb"/>
+<circle cx="816.0" cy="742.5" r="5.5" fill="#2563eb"/>
+<circle cx="893.3" cy="672.3" r="5.5" fill="#2563eb"/>
+<circle cx="970.7" cy="612.7" r="5.5" fill="#2563eb"/>
+<circle cx="1048.0" cy="472.3" r="5.5" fill="#2563eb"/>
+<circle cx="1125.3" cy="441.9" r="5.5" fill="#2563eb"/>
+<circle cx="1202.7" cy="441.9" r="5.5" fill="#2563eb"/>
+<circle cx="1280.0" cy="404.8" r="5.5" fill="#2563eb"/>
+<rect x="1271.0" y="395.8" width="18" height="18" fill="#ffffff" stroke="#2563eb" stroke-width="4"/>
+<line x1="1324" y1="140" x2="1372" y2="140" stroke="#2563eb" stroke-width="5"/>
+<text x="1392" y="147" font-family="Arial" font-size="22" font-weight="700" fill="#111827" text-anchor="start">Miner A</text>
+<text x="1392" y="174" font-family="Arial" font-size="16" font-weight="400" fill="#111827" text-anchor="start">final accuracy=0.6296, stopped by winner</text>
+<text x="1392" y="198" font-family="Arial" font-size="15" font-weight="400" fill="#4b5563" text-anchor="start">stopped epoch=16</text>
+<text x="1392" y="224" font-family="Arial" font-size="15" font-weight="400" fill="#4b5563" text-anchor="start">lr=0.003, batch=48, hidden=(5,3)</text>
+<text x="1392" y="247" font-family="Arial" font-size="15" font-weight="400" fill="#4b5563" text-anchor="start">wd=0.005, delay=2200 ms, max_epochs=180</text>
+<polyline fill="none" stroke="#c05621" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" points="120.0,328.0 197.3,234.0 274.7,218.1 352.0,173.1"/>
+<circle cx="120.0" cy="328.0" r="5.5" fill="#c05621"/>
+<circle cx="197.3" cy="234.0" r="5.5" fill="#c05621"/>
+<circle cx="274.7" cy="218.1" r="5.5" fill="#c05621"/>
+<circle cx="352.0" cy="173.1" r="5.5" fill="#c05621"/>
+<circle cx="352.0" cy="173.1" r="11" fill="#ffffff" stroke="#c05621" stroke-width="4"/>
+<line x1="1324" y1="300" x2="1372" y2="300" stroke="#c05621" stroke-width="5"/>
+<text x="1392" y="307" font-family="Arial" font-size="22" font-weight="700" fill="#111827" text-anchor="start">Miner B</text>
+<text x="1392" y="334" font-family="Arial" font-size="16" font-weight="400" fill="#111827" text-anchor="start">final accuracy=0.9537, threshold reached</text>
+<text x="1392" y="358" font-family="Arial" font-size="15" font-weight="400" fill="#4b5563" text-anchor="start">stopped epoch=4</text>
+<text x="1392" y="384" font-family="Arial" font-size="15" font-weight="400" fill="#4b5563" text-anchor="start">lr=0.045, batch=24, hidden=(18,10)</text>
+<text x="1392" y="407" font-family="Arial" font-size="15" font-weight="400" fill="#4b5563" text-anchor="start">wd=0.0005, delay=900 ms, max_epochs=180</text>
+<polyline fill="none" stroke="#2f855a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" points="120.0,791.4 197.3,779.5 274.7,776.9 352.0,776.9 429.3,731.9 506.7,618.0 584.0,482.9 661.3,427.3 738.7,406.1 816.0,367.7 893.3,375.7 970.7,359.8 1048.0,363.8 1125.3,377.0"/>
+<circle cx="120.0" cy="791.4" r="5.5" fill="#2f855a"/>
+<circle cx="197.3" cy="779.5" r="5.5" fill="#2f855a"/>
+<circle cx="274.7" cy="776.9" r="5.5" fill="#2f855a"/>
+<circle cx="352.0" cy="776.9" r="5.5" fill="#2f855a"/>
+<circle cx="429.3" cy="731.9" r="5.5" fill="#2f855a"/>
+<circle cx="506.7" cy="618.0" r="5.5" fill="#2f855a"/>
+<circle cx="584.0" cy="482.9" r="5.5" fill="#2f855a"/>
+<circle cx="661.3" cy="427.3" r="5.5" fill="#2f855a"/>
+<circle cx="738.7" cy="406.1" r="5.5" fill="#2f855a"/>
+<circle cx="816.0" cy="367.7" r="5.5" fill="#2f855a"/>
+<circle cx="893.3" cy="375.7" r="5.5" fill="#2f855a"/>
+<circle cx="970.7" cy="359.8" r="5.5" fill="#2f855a"/>
+<circle cx="1048.0" cy="363.8" r="5.5" fill="#2f855a"/>
+<circle cx="1125.3" cy="377.0" r="5.5" fill="#2f855a"/>
+<rect x="1116.3" y="368.0" width="18" height="18" fill="#ffffff" stroke="#2f855a" stroke-width="4"/>
+<line x1="1324" y1="460" x2="1372" y2="460" stroke="#2f855a" stroke-width="5"/>
+<text x="1392" y="467" font-family="Arial" font-size="22" font-weight="700" fill="#111827" text-anchor="start">Miner C</text>
+<text x="1392" y="494" font-family="Arial" font-size="16" font-weight="400" fill="#111827" text-anchor="start">final accuracy=0.6685, stopped by winner</text>
+<text x="1392" y="518" font-family="Arial" font-size="15" font-weight="400" fill="#4b5563" text-anchor="start">stopped epoch=14</text>
+<text x="1392" y="544" font-family="Arial" font-size="15" font-weight="400" fill="#4b5563" text-anchor="start">lr=0.0035, batch=40, hidden=(8,4)</text>
+<text x="1392" y="567" font-family="Arial" font-size="15" font-weight="400" fill="#4b5563" text-anchor="start">wd=0.003, delay=2400 ms, max_epochs=180</text>
+<polyline fill="none" stroke="#dc2626" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" points="120.0,791.4 197.3,791.4 274.7,790.1 352.0,784.8 429.3,759.7 506.7,710.7 584.0,660.4 661.3,598.1 738.7,584.9 816.0,579.6 893.3,541.2 970.7,526.6 1048.0,493.5 1125.3,472.3"/>
+<circle cx="120.0" cy="791.4" r="5.5" fill="#dc2626"/>
+<circle cx="197.3" cy="791.4" r="5.5" fill="#dc2626"/>
+<circle cx="274.7" cy="790.1" r="5.5" fill="#dc2626"/>
+<circle cx="352.0" cy="784.8" r="5.5" fill="#dc2626"/>
+<circle cx="429.3" cy="759.7" r="5.5" fill="#dc2626"/>
+<circle cx="506.7" cy="710.7" r="5.5" fill="#dc2626"/>
+<circle cx="584.0" cy="660.4" r="5.5" fill="#dc2626"/>
+<circle cx="661.3" cy="598.1" r="5.5" fill="#dc2626"/>
+<circle cx="738.7" cy="584.9" r="5.5" fill="#dc2626"/>
+<circle cx="816.0" cy="579.6" r="5.5" fill="#dc2626"/>
+<circle cx="893.3" cy="541.2" r="5.5" fill="#dc2626"/>
+<circle cx="970.7" cy="526.6" r="5.5" fill="#dc2626"/>
+<circle cx="1048.0" cy="493.5" r="5.5" fill="#dc2626"/>
+<circle cx="1125.3" cy="472.3" r="5.5" fill="#dc2626"/>
+<rect x="1116.3" y="463.3" width="18" height="18" fill="#ffffff" stroke="#dc2626" stroke-width="4"/>
+<line x1="1324" y1="620" x2="1372" y2="620" stroke="#dc2626" stroke-width="5"/>
+<text x="1392" y="627" font-family="Arial" font-size="22" font-weight="700" fill="#111827" text-anchor="start">Miner D</text>
+<text x="1392" y="654" font-family="Arial" font-size="16" font-weight="400" fill="#111827" text-anchor="start">final accuracy=0.5352, stopped by winner</text>
+<text x="1392" y="678" font-family="Arial" font-size="15" font-weight="400" fill="#4b5563" text-anchor="start">stopped epoch=14</text>
+<text x="1392" y="704" font-family="Arial" font-size="15" font-weight="400" fill="#4b5563" text-anchor="start">lr=0.0022, batch=36, hidden=(6,3)</text>
+<text x="1392" y="727" font-family="Arial" font-size="15" font-weight="400" fill="#4b5563" text-anchor="start">wd=0.0055, delay=2600 ms, max_epochs=180</text>
+<text x="1324" y="760" font-family="Arial" font-size="18" font-weight="700" fill="#111827" text-anchor="start">Winner: Miner B</text>
+<text x="1324" y="789" font-family="Arial" font-size="18" font-weight="700" fill="#111827" text-anchor="start">validated accuracy=0.9537</text>
+<text x="1324" y="818" font-family="Arial" font-size="18" font-weight="700" fill="#111827" text-anchor="start">threshold reached at epoch 4</text>
+</svg>

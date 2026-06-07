@@ -1,76 +1,33 @@
-# FROM rust:buster as builder
-
-# WORKDIR /pouw-project
-
-# RUN apt-get update && apt-get install -y \
-#     pkg-config \
-#     libzmq3-dev \
-#     protobuf-compiler \
-#     curl \
-#     unzip \
-#     && apt-get clean \
-#     && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
-
-# RUN curl -OL https://github.com/protocolbuffers/protobuf/releases/download/v3.15.6/protoc-3.15.6-linux-x86_64.zip \
-#     && unzip protoc-3.15.6-linux-x86_64.zip -d /usr/local \
-#     && rm protoc-3.15.6-linux-x86_64.zip
-
-# COPY ./Cargo.toml ./Cargo.lock ./
-
-# RUN mkdir src/ && \
-#     echo "fn main() {println!(\"if you see this, the build broke\")}" > src/main.rs
-
-# RUN cargo build && rm -f target/debug/deps/pouw_engine*
-
-# COPY . .
-
-# RUN cargo build
-
-# FROM debian:buster-slim
-
-# RUN apt-get update && apt-get install -y wget libzmq3-dev \
-#     && apt-get remove -y wget \
-#     && apt-get autoremove -y \
-#     && apt-get clean \
-#     && rm -rf /var/lib/apt/lists/*
-
-# COPY --from=builder /pouw-project/target/debug/pouw-engine /usr/local/bin/pouw-engine
-
-# COPY start.sh /usr/local/bin/start.sh
-# RUN chmod +x /usr/local/bin/start.sh
-
-# ENTRYPOINT ["/usr/local/bin/start.sh"]
-
-# ---------------------------------------------------------------------------------------------
-FROM rust:buster as builder
+FROM rust:1.88-bookworm AS builder
 
 WORKDIR /pouw-project
 
-RUN apt-get update && apt-get install -y \
-    pkg-config \
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates \
+    git \
+    libssl-dev \
     libzmq3-dev \
+    pkg-config \
     protobuf-compiler \
-    curl \
-    unzip \
-    && curl -OL https://github.com/protocolbuffers/protobuf/releases/download/v3.15.6/protoc-3.15.6-linux-x86_64.zip \
-    && unzip protoc-3.15.6-linux-x86_64.zip -d /usr/local \
-    && apt-get clean \
-    && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/* /protoc-3.15.6-linux-x86_64.zip
-
-COPY ./Cargo.toml ./Cargo.lock ./
-RUN mkdir src/ && echo "fn main() {println!(\"if you see this, the build broke\")}" > src/main.rs
-RUN cargo build && rm -f target/debug/deps/pouw_engine*
-
-COPY . .
-RUN cargo build
-
-FROM debian:buster-slim
-WORKDIR /usr/local/bin
-
-RUN apt-get update && apt-get install -y libzmq3-dev \
-    && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
-COPY --from=builder /pouw-project/target/debug/pouw-engine pouw-engine
+COPY Cargo.toml Cargo.lock ./
+RUN mkdir src \
+    && printf 'fn main() {}\n' > src/main.rs \
+    && cargo build \
+    && rm -rf src target/debug/deps/pouw_engine*
+
+COPY src ./src
+RUN cargo build
+
+FROM debian:bookworm-slim
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates \
+    libssl3 \
+    libzmq5 \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY --from=builder /pouw-project/target/debug/pouw-engine /usr/local/bin/pouw-engine
 
 ENTRYPOINT ["/usr/local/bin/pouw-engine"]

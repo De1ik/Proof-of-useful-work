@@ -1,31 +1,29 @@
-FROM ubuntu:bionic as builder
+FROM rust:1.88-bookworm AS builder
 
-RUN apt-get update && apt-get install -y \
-    curl \
-    gcc \
+WORKDIR /submit-problem
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates \
+    git \
     libssl-dev \
     libzmq3-dev \
     pkg-config \
-    unzip
+    protobuf-compiler \
+    && rm -rf /var/lib/apt/lists/*
 
-RUN curl -OLsS https://github.com/google/protobuf/releases/download/v3.5.1/protoc-3.5.1-linux-x86_64.zip \
- && unzip protoc-3.5.1-linux-x86_64.zip -d /usr/local \
- && rm protoc-3.5.1-linux-x86_64.zip
+COPY Cargo.toml Cargo.lock ./
+COPY src ./src
+RUN cargo build
 
-RUN curl https://sh.rustup.rs -sSf | sh -s -- -y
-ENV PATH="/root/.cargo/bin:${PATH}"
+FROM debian:bookworm-slim
 
-COPY . .
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates \
+    libssl3 \
+    libzmq5 \
+    && rm -rf /var/lib/apt/lists/*
 
-RUN cargo build \
- && mv ./target/debug/submit_problem_tp /usr/local/bin/submit_problem_tp \
- && mv ./target/debug/submit_problem_client /usr/local/bin/submit_problem_client
-
-FROM ubuntu:bionic
-
-RUN apt-get update && apt-get install -y libssl1.1 libzmq5 && rm -rf /var/lib/apt/lists/*
-
-COPY --from=builder /usr/local/bin/submit_problem_tp /usr/local/bin/submit_problem_tp
-COPY --from=builder /usr/local/bin/submit_problem_client /usr/local/bin/submit_problem_client
+COPY --from=builder /submit-problem/target/debug/submit_problem_tp /usr/local/bin/submit_problem_tp
+COPY --from=builder /submit-problem/target/debug/submit_problem_client /usr/local/bin/submit_problem_client
 
 ENTRYPOINT ["submit_problem_tp"]

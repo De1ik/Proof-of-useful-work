@@ -1,5 +1,3 @@
-version: "3.6"
-
 volumes:
   pouw-shared:
 
@@ -11,6 +9,8 @@ services:
     depends_on:
       - validator-0
       - validator-1
+      - validator-2
+      - validator-3
     entrypoint: "bash -c \"\
         sawtooth keygen && \
         tail -f /dev/null \
@@ -46,6 +46,36 @@ services:
     command: -C tcp://validator-1:4004
     stop_signal: SIGKILL
 
+  tp-2:
+    image: tp:latest
+    container_name: tp-2
+    expose:
+      - 4004
+      - 5001
+    networks:
+      - default
+    depends_on:
+      - validator-2
+    environment:
+      IPFS_API: "http://host.docker.internal:5001"
+    command: -C tcp://validator-2:4004
+    stop_signal: SIGKILL
+
+  tp-3:
+    image: tp:latest
+    container_name: tp-3
+    expose:
+      - 4004
+      - 5001
+    networks:
+      - default
+    depends_on:
+      - validator-3
+    environment:
+      IPFS_API: "http://host.docker.internal:5001"
+    command: -C tcp://validator-3:4004
+    stop_signal: SIGKILL
+
   intkey-tp-0:
     image: hyperledger/sawtooth-intkey-tp-python:chime
     container_name: intkey-tp-0
@@ -64,6 +94,26 @@ services:
     expose:
       - 4004
     command: intkey-tp-python -C tcp://validator-1:4004
+    stop_signal: SIGKILL
+
+  intkey-tp-2:
+    image: hyperledger/sawtooth-intkey-tp-python:chime
+    container_name: intkey-tp-2
+    depends_on:
+      - validator-2
+    expose:
+      - 4004
+    command: intkey-tp-python -C tcp://validator-2:4004
+    stop_signal: SIGKILL
+
+  intkey-tp-3:
+    image: hyperledger/sawtooth-intkey-tp-python:chime
+    container_name: intkey-tp-3
+    depends_on:
+      - validator-3
+    expose:
+      - 4004
+    command: intkey-tp-python -C tcp://validator-3:4004
     stop_signal: SIGKILL
 
   settings-tp-0:
@@ -86,6 +136,26 @@ services:
     command: settings-tp -C tcp://validator-1:4004
     stop_signal: SIGKILL
 
+  settings-tp-2:
+    image: hyperledger/sawtooth-settings-tp:chime
+    container_name: settings-tp-2
+    depends_on:
+      - validator-2
+    expose:
+      - 4004
+    command: settings-tp -C tcp://validator-2:4004
+    stop_signal: SIGKILL
+
+  settings-tp-3:
+    image: hyperledger/sawtooth-settings-tp:chime
+    container_name: settings-tp-3
+    depends_on:
+      - validator-3
+    expose:
+      - 4004
+    command: settings-tp -C tcp://validator-3:4004
+    stop_signal: SIGKILL
+
   validator-0:
     image: hyperledger/sawtooth-validator:chime
     container_name: validator-0
@@ -106,7 +176,7 @@ services:
         cp -a /etc/sawtooth/keys /pouw-shared/validator-0/
         sawset genesis -k /etc/sawtooth/keys/validator.priv -o config-genesis.batch
         if [ ! -e config.batch ]; then
-          sawset proposal create -k /etc/sawtooth/keys/validator.priv sawtooth.consensus.algorithm.name=pouw sawtooth.consensus.algorithm.version=1.0 sawtooth.consensus.pouw.retry_attempts=3 sawtooth.consensus.pouw.pow_difficulty=0 sawtooth.consensus.pouw.timer_interval=600 sawtooth.consensus.pouw.reward=10.25 sawtooth.publisher.max_batches_per_block=100 sawtooth.validator.batch_injectors=block_info -o config.batch
+          sawset proposal create -k /etc/sawtooth/keys/validator.priv sawtooth.consensus.algorithm.name=pouw sawtooth.consensus.algorithm.version=1.0 sawtooth.consensus.pouw.retry_attempts=3 sawtooth.consensus.pouw.expected_candidates=4 sawtooth.consensus.pouw.pow_difficulty=0 sawtooth.consensus.pouw.timer_interval=120 sawtooth.consensus.pouw.reward=10.25 sawtooth.publisher.max_batches_per_block=100 sawtooth.validator.batch_injectors=block_info -o config.batch
         fi
         if [ ! -e /var/lib/sawtooth/genesis.batch ]; then
           sawadm genesis config-genesis.batch config.batch
@@ -114,7 +184,7 @@ services:
         if [ ! -e /root/.sawtooth/keys/my_key.priv ]; then
           sawtooth keygen my_key
         fi
-        sawtooth-validator --endpoint tcp://validator-0:8800 --bind component:tcp://eth0:4004 --bind network:tcp://eth0:8800 --bind consensus:tcp://eth0:5050 --peers tcp://validator-1:8800 --scheduler parallel --network-auth trust
+        sawtooth-validator --endpoint tcp://validator-0:8800 --bind component:tcp://eth0:4004 --bind network:tcp://eth0:8800 --bind consensus:tcp://eth0:5050 --peers tcp://validator-1:8800,tcp://validator-2:8800,tcp://validator-3:8800 --scheduler parallel --network-auth trust
         "
 
 
@@ -135,9 +205,49 @@ services:
         sawadm keygen --force
         mkdir -p /pouw-shared/validator-1
         cp -a /etc/sawtooth/keys /pouw-shared/validator-1/
-        sawtooth-validator --endpoint tcp://validator-1:8800 --bind component:tcp://eth0:4004 --bind network:tcp://eth0:8800 --bind consensus:tcp://eth0:5050 --scheduler parallel --peers tcp://validator-0:8800 --network-auth trust
+        sawtooth-validator --endpoint tcp://validator-1:8800 --bind component:tcp://eth0:4004 --bind network:tcp://eth0:8800 --bind consensus:tcp://eth0:5050 --scheduler parallel --peers tcp://validator-0:8800,tcp://validator-2:8800,tcp://validator-3:8800 --network-auth trust
         "
-  
+
+  validator-2:
+    image: hyperledger/sawtooth-validator:chime
+    container_name: validator-2
+    depends_on:
+      - validator-0
+    expose:
+      - 4004
+      - 5050
+      - 8800
+    volumes:
+      - pouw-shared:/pouw-shared
+    command: |
+      bash -c "
+        set -e
+        sawadm keygen --force
+        mkdir -p /pouw-shared/validator-2
+        cp -a /etc/sawtooth/keys /pouw-shared/validator-2/
+        sawtooth-validator --endpoint tcp://validator-2:8800 --bind component:tcp://eth0:4004 --bind network:tcp://eth0:8800 --bind consensus:tcp://eth0:5050 --scheduler parallel --peers tcp://validator-0:8800,tcp://validator-1:8800,tcp://validator-3:8800 --network-auth trust
+        "
+
+  validator-3:
+    image: hyperledger/sawtooth-validator:chime
+    container_name: validator-3
+    depends_on:
+      - validator-0
+    expose:
+      - 4004
+      - 5050
+      - 8800
+    volumes:
+      - pouw-shared:/pouw-shared
+    command: |
+      bash -c "
+        set -e
+        sawadm keygen --force
+        mkdir -p /pouw-shared/validator-3
+        cp -a /etc/sawtooth/keys /pouw-shared/validator-3/
+        sawtooth-validator --endpoint tcp://validator-3:8800 --bind component:tcp://eth0:4004 --bind network:tcp://eth0:8800 --bind consensus:tcp://eth0:5050 --scheduler parallel --peers tcp://validator-0:8800,tcp://validator-1:8800,tcp://validator-2:8800 --network-auth trust
+        "
+
   block-info-tp-0:
     image: hyperledger/sawtooth-block-info-tp:nightly
     container_name: block-info-tp-0
@@ -152,6 +262,20 @@ services:
       - validator-1
     command: block-info-tp --connect tcp://validator-1:4004
 
+  block-info-tp-2:
+    image: hyperledger/sawtooth-block-info-tp:nightly
+    container_name: block-info-tp-2
+    depends_on:
+      - validator-2
+    command: block-info-tp --connect tcp://validator-2:4004
+
+  block-info-tp-3:
+    image: hyperledger/sawtooth-block-info-tp:nightly
+    container_name: block-info-tp-3
+    depends_on:
+      - validator-3
+    command: block-info-tp --connect tcp://validator-3:4004
+
   pouw-engine-0:
     image: pouw:latest
     container_name: pouw-engine-0
@@ -165,12 +289,14 @@ services:
     entrypoint: pouw-engine -C tcp://validator-0:5050 -vv #--log-config "/logging/syslog.yaml"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
-      - ./pouw/logs/:/usr/local/bin/logs/
+      - ./pouw/nodes/node-0/logs/:/usr/local/bin/logs/
       - ./pouw/logging/:/logging/
-      - ./pouw/test_output:/test_output
-      - ./pouw/train_output:/train_output
-      - ./pouw/problems:/problems
+      - ./pouw/nodes/node-0/test_output:/test_output
+      - ./pouw/nodes/node-0/train_output:/train_output
+      - ./pouw/nodes/node-0/problems:/problems
     environment:
+      NODE_ID: "node-0"
+      NODE_SLOT: "0"
       IPFS_API: "http://host.docker.internal:5001"
       REST_API: "http://rest-api-0:8008"
 
@@ -187,14 +313,64 @@ services:
     entrypoint: pouw-engine -C tcp://validator-1:5050 -vv #--log-config "/logging/syslog.yaml"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
-      - ./pouw/logs/:/usr/local/bin/logs/
+      - ./pouw/nodes/node-1/logs/:/usr/local/bin/logs/
       - ./pouw/logging/:/logging/
-      - ./pouw/test_output:/test_output
-      - ./pouw/train_output:/train_output
-      - ./pouw/problems:/problems
+      - ./pouw/nodes/node-1/test_output:/test_output
+      - ./pouw/nodes/node-1/train_output:/train_output
+      - ./pouw/nodes/node-1/problems:/problems
     environment:
+      NODE_ID: "node-1"
+      NODE_SLOT: "1"
       IPFS_API: "http://host.docker.internal:5001"
       REST_API: "http://rest-api-1:8008"
+
+  pouw-engine-2:
+    image: pouw:latest
+    container_name: pouw-engine-2
+    depends_on:
+      - validator-2
+      - tp-2
+    expose:
+      - 5001
+    networks:
+      - default
+    entrypoint: pouw-engine -C tcp://validator-2:5050 -vv
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./pouw/nodes/node-2/logs/:/usr/local/bin/logs/
+      - ./pouw/logging/:/logging/
+      - ./pouw/nodes/node-2/test_output:/test_output
+      - ./pouw/nodes/node-2/train_output:/train_output
+      - ./pouw/nodes/node-2/problems:/problems
+    environment:
+      NODE_ID: "node-2"
+      NODE_SLOT: "2"
+      IPFS_API: "http://host.docker.internal:5001"
+      REST_API: "http://rest-api-2:8008"
+
+  pouw-engine-3:
+    image: pouw:latest
+    container_name: pouw-engine-3
+    depends_on:
+      - validator-3
+      - tp-3
+    expose:
+      - 5001
+    networks:
+      - default
+    entrypoint: pouw-engine -C tcp://validator-3:5050 -vv
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./pouw/nodes/node-3/logs/:/usr/local/bin/logs/
+      - ./pouw/logging/:/logging/
+      - ./pouw/nodes/node-3/test_output:/test_output
+      - ./pouw/nodes/node-3/train_output:/train_output
+      - ./pouw/nodes/node-3/problems:/problems
+    environment:
+      NODE_ID: "node-3"
+      NODE_SLOT: "3"
+      IPFS_API: "http://host.docker.internal:5001"
+      REST_API: "http://rest-api-3:8008"
 
   rest-api-0:
     image: hyperledger/sawtooth-rest-api:chime
@@ -203,12 +379,11 @@ services:
       - validator-0
     expose:
       - 8008
+    ports:
+      - "8008:8008"
     command: |
       bash -c "
-        sawtooth-rest-api \
-          --connect tcp://validator-0:4004 \
-          --bind rest-api-0:8008
-      "
+        sawtooth-rest-api -vv --connect tcp://validator-0:4004 --bind rest-api-0:8008"
     stop_signal: SIGKILL
 
   rest-api-1:
@@ -218,10 +393,37 @@ services:
       - validator-1
     expose:
       - 8008
+    ports:
+      - "8009:8008"
     command: |
       bash -c "
-        sawtooth-rest-api \
-          --connect tcp://validator-1:4004 \
-          --bind rest-api-1:8008
-      "
+        sawtooth-rest-api -vv --connect tcp://validator-1:4004 --bind rest-api-1:8008"
+    stop_signal: SIGKILL
+
+  rest-api-2:
+    image: hyperledger/sawtooth-rest-api:chime
+    container_name: rest-api-2
+    depends_on:
+      - validator-2
+    expose:
+      - 8008
+    ports:
+      - "8010:8008"
+    command: |
+      bash -c "
+        sawtooth-rest-api -vv --connect tcp://validator-2:4004 --bind rest-api-2:8008"
+    stop_signal: SIGKILL
+
+  rest-api-3:
+    image: hyperledger/sawtooth-rest-api:chime
+    container_name: rest-api-3
+    depends_on:
+      - validator-3
+    expose:
+      - 8008
+    ports:
+      - "8011:8008"
+    command: |
+      bash -c "
+        sawtooth-rest-api -vv --connect tcp://validator-3:4004 --bind rest-api-3:8008"
     stop_signal: SIGKILL

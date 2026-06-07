@@ -1,10 +1,9 @@
 //! PoUW-specific error messages
 
-use std::error::Error;
-use std::fmt;
 use protobuf::error::ProtobufError;
 use sawtooth_sdk::consensus::engine::Error as ServError;
-
+use std::error::Error;
+use std::fmt;
 
 /// Errors that might occur in a PoUW Node
 #[derive(Debug)]
@@ -18,7 +17,7 @@ pub enum PouwError {
     InternalError(String),
 
     CommitingBlock(Vec<u8>),
-    
+
     InvalidPouw(String),
 
     NoProblemsAvailable(String),
@@ -42,7 +41,7 @@ impl Error for PouwError {
             PouwError::NoProblemsAvailable(_) => None,
             PouwError::InvalidProblem(_) => None,
             PouwError::ShutDown() => None,
-            PouwError::TimerInterrupt(_) => None
+            PouwError::TimerInterrupt(_) => None,
         }
     }
 }

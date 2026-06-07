@@ -50,6 +50,10 @@ struct Solution {
     problem: String,
     hyperparams: String,
     metric: f64,
+    #[serde(default)]
+    objective: String,
+    #[serde(default)]
+    node_slot: usize,
     valid: bool,
     valid_solutions: Vec<String>, 
     invalid_problems: Vec<String>

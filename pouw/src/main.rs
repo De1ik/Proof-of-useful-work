@@ -5,21 +5,20 @@
 #[macro_use]
 extern crate log;
 
-use std::process;
-use std::time::Duration;
 use clap::{clap_app, crate_version};
 use log4rs::append::console::ConsoleAppender;
 use log4rs::config::{Appender, Config, Logger, Root};
 use log4rs::encode::pattern::PatternEncoder;
 use sawtooth_sdk::consensus::zmq_driver::ZmqDriver;
+use std::process;
+use std::time::Duration;
 
+pub mod backlog;
 pub mod config;
 pub mod engine;
 pub mod error;
 pub mod node;
 pub mod timing;
-pub mod backlog;
-
 
 fn main() {
     let args = parse_args();
@@ -50,7 +49,7 @@ fn main() {
         None => {
             println!("Setting up console logging configuration.");
             get_console_config(args.log_level)
-        },
+        }
     };
 
     log4rs::init_config(config).unwrap_or_else(|err| {
@@ -86,16 +85,15 @@ fn main() {
     info!("Sawtooth PoUW Engine ({})", env!("CARGO_PKG_VERSION"));
 
     debug!("Starting ZmqDriver.");
-    driver
-        .start(&args.endpoint, pouw_engine)
-        .unwrap_or_else(|err: sawtooth_sdk::consensus::engine::Error| {
+    driver.start(&args.endpoint, pouw_engine).unwrap_or_else(
+        |err: sawtooth_sdk::consensus::engine::Error| {
             error!("ZmqDriver start error {}", err);
             process::exit(1);
-        });
+        },
+    );
 
     info!("Stopping.")
 }
-
 
 #[derive(Clone)]
 pub struct PoUWCliArgs {
@@ -105,9 +103,8 @@ pub struct PoUWCliArgs {
     exponential_retry_base: Option<u64>,
     exponential_retry_max: Option<u64>,
     update_recv_timeout: Option<u64>,
-    max_log_size: Option<u64>
+    max_log_size: Option<u64>,
 }
-
 
 fn parse_args() -> PoUWCliArgs {
     let matches = clap_app!(pouw =>
@@ -134,11 +131,12 @@ fn parse_args() -> PoUWCliArgs {
     let endpoint = String::from(
         matches
             .value_of("connect")
-            .unwrap_or("tcp://localhost:5050"),);
+            .unwrap_or("tcp://localhost:5050"),
+    );
 
     let exponential_retry_base = matches
         .value_of("exponential_retry_base")
-        .unwrap_or("")  
+        .unwrap_or("")
         .parse::<u64>()
         .ok();
 
@@ -164,7 +162,13 @@ fn parse_args() -> PoUWCliArgs {
         "Starting with configuration: log_config: {:?}, log_level: {:?}, endpoint: {:?}, \
         exponential_retry_base: {:?}, exponential_retry_max: {:?}, update_recv_timeout: {:?}, \
         max_log_size: {:?}",
-        log_config, log_level, endpoint, exponential_retry_base, exponential_retry_max, update_recv_timeout, max_log_size
+        log_config,
+        log_level,
+        endpoint,
+        exponential_retry_base,
+        exponential_retry_max,
+        update_recv_timeout,
+        max_log_size
     );
 
     PoUWCliArgs {
@@ -174,13 +178,11 @@ fn parse_args() -> PoUWCliArgs {
         exponential_retry_base,
         exponential_retry_max,
         update_recv_timeout,
-        max_log_size
+        max_log_size,
     }
 }
 
-
-fn get_console_config(log_level: log::LevelFilter) -> Config { 
-
+fn get_console_config(log_level: log::LevelFilter) -> Config {
     let stdout = ConsoleAppender::builder()
         .encoder(Box::new(PatternEncoder::new(
             "{d(%Y-%m-%d %H:%M:%S)} | {h({l:5.5})} | {m}{n}",
@@ -196,5 +198,4 @@ fn get_console_config(log_level: log::LevelFilter) -> Config {
             error!("Error building logging configuration: {:?}", err);
             process::exit(1)
         })
-
 }

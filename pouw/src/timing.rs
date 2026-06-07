@@ -17,10 +17,9 @@
 
 //! Timing-related structures
 
+use serde::{Deserialize, Serialize};
 use std::thread::sleep;
 use std::time::{Duration, Instant};
-use serde::{Deserialize,Serialize};
-
 
 /// Encapsulates calling a function every so often
 pub struct Ticker {

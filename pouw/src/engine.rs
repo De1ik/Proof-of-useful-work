@@ -1,16 +1,15 @@
 //! Entry point for the consensus algorithm, including the main event loop.
+use crate::config::PoUWConfig;
+use crate::error::PouwError;
+use crate::node::PouwNode;
+use sawtooth_sdk::consensus::engine::{Error, Update};
+use sawtooth_sdk::consensus::{engine::*, service::Service};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::Receiver;
 use std::sync::Arc;
 use std::time::Duration;
-use tokio::sync::oneshot;
 use tokio::runtime::Runtime;
-use sawtooth_sdk::consensus::{engine::*, service::Service};
-use sawtooth_sdk::consensus::engine::{Update, Error};
-use crate::config::PoUWConfig;
-use crate::error::PouwError;
-use crate::node::PouwNode;
-
+use tokio::sync::oneshot;
 
 pub struct PouwEngine {
     config: PoUWConfig,
@@ -27,12 +26,14 @@ impl Engine for PouwEngine {
         &mut self,
         receiver: Receiver<Update>,
         mut service: Box<dyn Service>,
-        startup_state: StartupState
+        startup_state: StartupState,
     ) -> Result<(), Error> {
-
         debug!("Starting PoUW engine...");
         debug!("Startup state received from validator.");
-        info!(" - Chain head: {:?}", hex::encode(&startup_state.chain_head.block_id));
+        info!(
+            " - Chain head: {:?}",
+            hex::encode(&startup_state.chain_head.block_id)
+        );
         info!(" - Peers:      {:?}", startup_state.peers);
 
         let StartupState {
@@ -40,16 +41,39 @@ impl Engine for PouwEngine {
             peers: _,
             local_peer_info: _,
         } = startup_state;
-        
-        self.config.load_settings(chain_head.block_id.clone(), &mut *service);
+
+        self.config
+            .load_settings(chain_head.block_id.clone(), &mut *service);
         debug!("PoUW on-chain config loaded.");
-        info!(" - exponential_retry_base: {:?}", self.config.exponential_retry_base);
-        info!(" - exponential_retry_max:  {:?}", self.config.exponential_retry_max);
-        info!(" - update_recv_timeout:    {:?}", self.config.update_recv_timeout);
+        info!(
+            " - exponential_retry_base: {:?}",
+            self.config.exponential_retry_base
+        );
+        info!(
+            " - exponential_retry_max:  {:?}",
+            self.config.exponential_retry_max
+        );
+        info!(
+            " - update_recv_timeout:    {:?}",
+            self.config.update_recv_timeout
+        );
         info!(" - max_log_size:           {:?}", self.config.max_log_size);
-        info!(" - retry_attempts:         {:?}", self.config.retry_attempts);
-        info!(" - pow_difficulty:         {:?}", self.config.pow_difficulty);
-        info!(" - timer_interval:         {:?}", self.config.timer_interval);
+        info!(
+            " - retry_attempts:         {:?}",
+            self.config.retry_attempts
+        );
+        info!(
+            " - expected_candidates:    {:?}",
+            self.config.expected_candidates
+        );
+        info!(
+            " - pow_difficulty:         {:?}",
+            self.config.pow_difficulty
+        );
+        info!(
+            " - timer_interval:         {:?}",
+            self.config.timer_interval
+        );
 
         let mut node = PouwNode::new(&self.config, chain_head, service, receiver);
         info!("PoUW node started successfully.");
@@ -97,8 +121,8 @@ impl Engine for PouwEngine {
                         while attempt < self.config.retry_attempts {
                             match node.try_commit(&attempt).await {
                                 Ok(block_id) => {
-                                    info!("PouwEngine: Commiting...");
-                                    let _commit_result = node.on_block_commit(block_id.to_vec()).await;
+                                    info!("PouwEngine: Competition timer expired; committing best available candidate.");
+                                    let _commit_result = node.request_commit(block_id);
                                     attempt = 0;
                                     break
                                 },
@@ -126,7 +150,7 @@ impl Engine for PouwEngine {
                 }          
             }
         });
-   
+
         Ok(())
     }
 
@@ -141,5 +165,4 @@ impl Engine for PouwEngine {
     fn additional_protocols(&self) -> Vec<(String, String)> {
         vec![]
     }
-
 }

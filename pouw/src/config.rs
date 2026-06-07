@@ -1,13 +1,12 @@
 //! Initial configuration for a PoUW node.
 
-use std::collections::HashMap;
-use std::time::Duration;
+use crate::timing::retry_until_ok;
 use sawtooth_sdk::consensus::{engine::BlockId, service::Service};
 use serde::Serialize;
-use crate::timing::retry_until_ok;
+use std::collections::HashMap;
+use std::time::Duration;
 
-
-/// Contains the initial configuration loaded from on-chain settings and local configuration. 
+/// Contains the initial configuration loaded from on-chain settings and local configuration.
 /// All settings are optional (defaults used in their absence).
 #[derive(Debug, Serialize)]
 pub struct PoUWConfig {
@@ -26,11 +25,14 @@ pub struct PoUWConfig {
     /// Number of attempts before a problem is marked as invalid
     pub retry_attempts: u32,
 
+    /// Number of distinct node candidates to compare before committing a winner
+    pub expected_candidates: usize,
+
     /// How long to wait for a problem solution
     pub timer_interval: Duration,
 
     /// Proof of Work difficulty for finding nonce value
-    pub pow_difficulty: usize
+    pub pow_difficulty: usize,
 }
 
 impl PoUWConfig {
@@ -41,18 +43,28 @@ impl PoUWConfig {
             self.exponential_retry_base,
             self.exponential_retry_max,
             || {
-                validator.get_settings(block_id.clone(), vec![
-                    String::from("sawtooth.consensus.pouw.retry_attempts"),
-                    String::from("sawtooth.consensus.pouw.timer_interval"),
-                    String::from("sawtooth.consensus.pouw.pow_difficulty"),
-                ])
-            }
+                validator.get_settings(
+                    block_id.clone(),
+                    vec![
+                        String::from("sawtooth.consensus.pouw.retry_attempts"),
+                        String::from("sawtooth.consensus.pouw.expected_candidates"),
+                        String::from("sawtooth.consensus.pouw.timer_interval"),
+                        String::from("sawtooth.consensus.pouw.pow_difficulty"),
+                    ],
+                )
+            },
         );
 
         merge_setting_if_set(
             &settings,
             &mut self.retry_attempts,
             "sawtooth.consensus.pouw.retry_attempts",
+        );
+
+        merge_setting_if_set(
+            &settings,
+            &mut self.expected_candidates,
+            "sawtooth.consensus.pouw.expected_candidates",
         );
 
         merge_secs_setting_if_set(
@@ -66,7 +78,6 @@ impl PoUWConfig {
             &mut self.pow_difficulty,
             "sawtooth.consensus.pouw.pow_difficulty",
         );
-
     }
 }
 
@@ -78,8 +89,9 @@ impl Default for PoUWConfig {
             exponential_retry_max: Duration::from_millis(60000),
             max_log_size: 10000,
             retry_attempts: 3,
+            expected_candidates: 1,
             timer_interval: Duration::from_secs(600),
-            pow_difficulty: 2
+            pow_difficulty: 2,
         }
     }
 }
